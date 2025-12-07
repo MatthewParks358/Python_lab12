@@ -1,0 +1,71 @@
+Here's a class diagram of what I created if that's at all helpful
+
+classDiagram
+    Planet *-- Vector2
+    Sun *-- Vector2
+    Simulation *-- Sun
+    Simulation *-- Planet
+
+    class Vector2{
+      x float
+      y float
+      mag()
+      normalize()
+      dot()
+      tangent()
+      flip()
+    }
+
+    class Planet{
+      name string
+      color tuple
+      position Vector2
+      velocity Vector2
+      radius float
+      mass float
+      t turtle.Turtle
+
+      get_pos()
+      get_vel()
+      get_mass()
+
+      set_pos()
+      set_vel()
+      set_mass()
+
+      move()
+      accel()
+      draw()
+      dist_from_sun()
+      is_on_escape_trajectory()
+    }
+
+    class Sun{
+      name string
+      position Vector2
+      radius float
+      mass float
+      temperature float
+      t turtle.Turtle
+
+      get_pos()
+      get_mass()
+
+      set_pos()
+      set_mass()
+
+      draw()
+    }
+
+    class Simulation{
+      the_sun Sun
+      planets Planet[]
+      tick int
+
+      set_sun()
+      add_planet()
+      move_planets()
+      accel_planets()
+      draw()
+      run()
+    }
